@@ -42,11 +42,24 @@ It is a memory of one.
 
 ---
 
+## What's New in 2.0
+
+* New pedal interface
+* New tone screw to make the chorus darker or brighter
+* Presets with A/B comparison and five factory presets
+* More authentic input stage, closer to the original BBD chip
+* No more click when switching the chorus on and off
+* Speed knob now goes from 0.2 to 5 Hz
+* Linux version (VST3 and LV2)
+
+---
+
 ## Features
 
 * Vintage-inspired BBD chorus character
 * Deep and Shallow modulation modes
-* Analog-style saturation
+* Tone screw to darken or brighten the chorus
+* BBD-style input saturation
 * Clock drift and modulation instability
 * Wow & flutter simulation
 * Dynamic noise floor behaviour
@@ -54,48 +67,96 @@ It is a memory of one.
 * Low-frequency preservation
 * Stereo modulation engine
 * 4× oversampled processing
-* VST3 (Windows & macOS)
+* Click-free on/off switching
+* Factory and user presets with A/B comparison
+* Photoreal pedal interface, resizable from 100 to 200 %
+* VST3 (Windows, macOS & Linux)
 * Audio Unit (macOS)
+* LV2 (Linux)
 * Intel & Apple Silicon support
 
 ---
 
 ## Controls
 
+Drag a knob up or down to turn it, or use the mouse wheel. Hold Shift for fine adjustments. Double-click a knob to bring it back to its default value.
+
 ### SZYBKOŚĆ (Rate)
 
-Controls the speed of the modulation.
+Controls the speed of the modulation, from 0.2 to 5 Hz, with 1 Hz at noon. The scale printed around the knob shows the real speed.
 Slow settings provide gentle movement and width, while faster settings introduce a more obvious chorus effect.
 
 ---
 
 ### GŁĘBIA (Depth)
 
-Selects between two modulation ranges.
+Selects between two modulation ranges. Click the switch to go from one to the other.
 
-**Shallow** offers subtle movement suitable for everyday widening.
+**Shallow (S)** offers subtle movement suitable for everyday widening.
 
-**Deep** increases the modulation depth for a more dramatic and unmistakably vintage chorus character.
+**Deep (D)** increases the modulation depth for a more dramatic and unmistakably vintage chorus character.
 
 ---
 
 ### MIESZANIE (Mix)
 
-Blends the dry signal with the processed signal.
+Blends the dry signal with the processed signal, from 0 to 100 %.
 Lower settings provide a touch of movement, while higher settings place the chorus effect more prominently in the mix.
 
 ---
 
 ### WYJŚCIE (Output)
 
-Adjusts the final output level after processing.
+Adjusts the final output level after processing, from −12 to +12 dB.
 Useful for matching levels when comparing different settings.
 
 ---
 
-### ZASILANIE (Power)
+### Tone screw
 
-Engages or bypasses the effect.
+Between MIESZANIE and WYJŚCIE, a small slotted screw sits at the bottom of a hand-drilled hole, marked only with a tiny low-pass symbol. Turn it like a knob.
+To the left the chorus gets darker, to the right it gets brighter. In the middle you get the original FALA sound.
+Only the chorus is filtered. Your dry signal is never touched.
+In your DAW's automation list, it appears as **Tone**.
+
+---
+
+### Footswitch (Power)
+
+Click the footswitch to engage or bypass the effect. The LED shows when the chorus is on.
+Switching is click-free, however fast you stomp.
+
+---
+
+## Presets
+
+<p align="center">
+  <img src="Captures/FALA_Presets.png" alt="Preset manager">
+</p>
+
+The **preset bar** at the top of the window gives quick access to your presets.
+* **◀** and **▶** load the previous or next preset
+* Click the **preset name** to open or close the preset manager. An asterisk (**\***) means you changed the settings since loading it.
+* The **☰** button opens a small menu. **Overwrite** saves your changes into the current preset (it is greyed out for a factory preset), **Save As...** saves a new preset, and **Preset Manager** opens or closes the manager.
+* **A** and **B** hold two sets of settings to compare two ideas, and **A>B** (or **B>A**) copies the current settings to the other side
+
+In the **preset manager**, double-click a preset to load it and drag it onto a folder to move it. Factory presets are read-only, **Save As...** stores a copy in your own presets.
+
+FALA comes with five factory presets.
+
+* **INIT** gives you the default settings
+* **Aberdeen '91** is a nod to a very famous chorus riff from 1991
+* **Subtle Doubler** barely moves and simply thickens the sound
+* **Slow Shimmer** is the chorus you forget is there
+* **Clean Sparkle** is made for clean guitar and arpeggios
+
+A preset stores the speed, the depth, the mix and the tone screw. The footswitch and the output level are never stored, so loading a preset never turns the effect off or changes your level.
+
+User presets are saved in
+
+* macOS `~/Library/Audio/Presets/Studio Kozak/FALA`
+* Windows `%APPDATA%\Studio Kozak\FALA\Presets`
+* Linux `~/.config/Studio Kozak/FALA/Presets`
 
 ---
 
@@ -131,7 +192,7 @@ And occasionally on sources where it has absolutely no business sounding this go
 
 ### Windows
 
-* Windows 10 or later
+* Windows 10 or later, 64-bit
 * VST3 compatible host
 * VST3 format
 
@@ -141,6 +202,13 @@ And occasionally on sources where it has absolutely no business sounding this go
 * Intel or Apple Silicon
 * VST3 and Audio Unit (AU) formats
 * Compatible VST3 or Audio Unit host
+
+### Linux
+
+* x86_64 Linux
+* Built on Ubuntu 22.04, should work on Ubuntu 22.04 or later
+* VST3 and LV2 formats
+* Compatible VST3 or LV2 host
 
 ---
 
@@ -182,12 +250,54 @@ to:
 
 Then restart your DAW.
 
+### Linux
+
+#### VST3 Version
+
+Copy:
+
+`FALA.vst3`
+
+to:
+
+`~/.vst3`
+
+#### LV2 Version
+
+Copy:
+
+`FALA.lv2`
+
+to:
+
+`~/.lv2`
+
+Then restart your DAW.
+
 ---
 
 ### macOS Security
 
 FALA is built as a Universal Binary and supports both Intel and Apple Silicon Macs.
-Depending on your macOS security settings, you may need to authorize the plugin manually the first time it is loaded.
+It is not signed with an Apple developer certificate, so depending on your macOS security settings, you may need to authorize the plugin manually the first time it is loaded, in **System Settings → Privacy & Security → Allow Anyway**.
+
+If macOS blocks the plugin or your DAW doesn't see it, it's likely stuck in quarantine (macOS flags anything downloaded from the internet this way). To clear it, open Terminal and run the line for the format you installed.
+
+```bash
+xattr -cr "/Library/Audio/Plug-Ins/VST3/FALA.vst3"
+xattr -cr "/Library/Audio/Plug-Ins/Components/FALA.component"
+```
+
+If Terminal answers "Permission denied", add `sudo ` at the start of the line and type your Mac password when asked.
+
+Then restart your DAW.
+
+---
+
+## Upgrading from 1.x
+
+Your songs and presets open as before, and the tone screw starts in the middle, so you get the sound you know.
+The speed knob now covers a slightly wider range, so a saved setting may play a little faster, up to 25 % at the top of the knob.
 
 ---
 
